@@ -61,21 +61,25 @@ For a new repo, or an existing one being brought up to standard:
 
 ## Where each repo stands
 
-| Practice | Umbraco.Prism | Wayfinder | Wayfinder.Umbraco | ServiceDesignCompanion |
-|---|---|---|---|---|
-| `ci-security` v1.4.0 (SAST, supply chain, secret scan) | ✅ | ✅ | ✅ | ✅ |
-| ZAP baseline | ✅ | ✅ (with signed-in leg) | ✅ | ✅ (advisory until it has content) |
-| Ruleset on `main` | ✅ | ✅ | ✅ | ✅ |
-| CodeScene delta | ✅ | ✅ | ✅ | ✅ |
-| `TreatWarningsAsErrors` and analysers | ✅ (logging baseline) | ✅ | ✅ | ✅ |
-| Size and complexity budgets | ✅ | ✅ | ✅ | ✅ |
-| k6 performance tripwire | ✅ | ✅ | ✅ | ❌ (until it has content) |
-| `CLAUDE.md` links to `STANDARDS.md` | ✅ | ✅ | ✅ | ✅ |
-| `/release` from the plugin | ✅ | ✅ | ✅ | n/a (no releases yet) |
+| Practice | Umbraco.Prism | Wayfinder | Wayfinder.Umbraco | ServiceDesignCompanion | ProcessSandbox |
+|---|---|---|---|---|---|
+| `ci-security` v1.4.0 (SAST, supply chain, secret scan) | ✅ | ✅ | ✅ | ✅ | ✅ |
+| ZAP baseline | ✅ | ✅ (with signed-in leg) | ✅ | ✅ (advisory until it has content) | ✅ (COM demo host, advisory until triaged) |
+| Ruleset on `main` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| CodeScene delta | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `TreatWarningsAsErrors` and analysers | ✅ (logging baseline) | ✅ | ✅ | ✅ | ✅ (analyser baseline) |
+| Size and complexity budgets | ✅ | ✅ | ✅ | ✅ | ✅ |
+| k6 performance tripwire | ✅ | ✅ | ✅ | ❌ (until it has content) | n/a (a library) |
+| `CLAUDE.md` links to `STANDARDS.md` | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `/release` from the plugin | ✅ | ✅ | ✅ | n/a (no releases yet) | ✅ (Trusted Publishing from a tag) |
 
 `ci-security` and this repo gate themselves with `self-check.yml` and protect `main` the same way.
 
 ## Known gaps
+
+- **ProcessSandbox's analyser baseline:** findings that predate its analysers, mostly public API shape
+  (naming, exception types, P/Invoke marshalling) on published packages. They go at the next major version; the
+  baseline only shrinks.
 
 - **Prism's logging baseline:** 44 files whose log calls predate `[LoggerMessage]`. They convert as
   the files are touched; the baseline only shrinks.
