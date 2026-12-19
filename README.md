@@ -65,7 +65,7 @@ For a new repo, or an existing one being brought up to standard:
 |---|---|---|---|---|---|
 | `ci-security` v1.4.0 (SAST, supply chain, secret scan) | ✅ | ✅ | ✅ | ✅ | ✅ |
 | ZAP baseline | ✅ | ✅ (with signed-in leg) | ✅ | ✅ (advisory until it has content) | ✅ (COM demo host, advisory until triaged) |
-| Ruleset on `main` | ✅ | ✅ | ✅ | ✅ | ❌ (until its checks have reported) |
+| Ruleset on `main` | ✅ | ✅ | ✅ | ✅ | ✅ |
 | CodeScene delta | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `TreatWarningsAsErrors` and analysers | ✅ (logging baseline) | ✅ | ✅ | ✅ | ✅ (analyser baseline) |
 | Size and complexity budgets | ✅ | ✅ | ✅ | ✅ | ✅ |
